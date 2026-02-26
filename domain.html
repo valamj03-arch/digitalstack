@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pro Domain Generator | DigitalStack</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f4f6f9;
+  text-align:center;
+}
+
+nav{
+  background:#111;
+  color:white;
+  padding:15px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:15px;
+}
+
+.section{
+  padding:40px 20px;
+}
+
+input{
+  padding:12px;
+  width:260px;
+  margin:10px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+button{
+  padding:12px 20px;
+  background:#007BFF;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#0056b3;
+}
+
+#output{
+  margin-top:30px;
+  font-size:16px;
+}
+
+.domain-item{
+  margin:6px 0;
+  cursor:pointer;
+}
+
+.available{
+  color:green;
+  font-weight:bold;
+}
+
+.taken{
+  color:red;
+  font-weight:bold;
+}
+
+.section-title{
+  margin-top:25px;
+  font-weight:bold;
+}
+
+footer{
+  background:#111;
+  color:white;
+  padding:15px;
+  margin-top:40px;
+}
+
+#toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#111;
+  color:white;
+  padding:10px 15px;
+  border-radius:5px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<b>DigitalStack</b>
+<a href="index.html">Home</a>
+<a href="tools.html">Tools</a>
+</nav>
+
+<div class="section">
+
+<h1>Pro Domain Name Generator</h1>
+
+<input type="text" id="keyword" placeholder="Enter keyword">
+<br>
+<button onclick="generate()">Generate Ideas</button>
+
+<div id="output"></div>
+
+</div>
+
+<footer>
+© 2026 DigitalStack | Pro Domain Tool
+</footer>
+
+<div id="toast"></div>
+
+<script>
+
+function generate(){
+
+  var word = document.getElementById("keyword").value.toLowerCase().trim();
+
+  if(word==""){
+    document.getElementById("output").innerHTML="Please enter keyword";
+    return;
+  }
+
+  word = word.replace(/\.com|\.in|\.tech|\.app/g,"");
+
+  var prefixes = ["my","get","try","go","best","the","smart","top"];
+  var suffixes = ["hub","world","zone","tech","online","pro","digital","lab"];
+  var extensions = [".com",".in",".tech",".app",".online"];
+
+  function randomStatus(){
+    return Math.random() > 0.5 ? "available" : "taken";
+  }
+
+  function createItem(domain){
+    var status = randomStatus();
+    var statusText = status == "available" 
+      ? "<span class='available'>Available</span>"
+      : "<span class='taken'>Taken</span>";
+
+    return "<div class='domain-item' onclick=\"copyText('"+domain+"')\">" 
+      + domain + " - " + statusText + "</div>";
+  }
+
+  var output = "";
+
+  output += "<div class='section-title'>Base Domains</div>";
+  for(var i=0;i<extensions.length;i++){
+    output += createItem(word + extensions[i]);
+  }
+
+  output += "<div class='section-title'>Prefix Ideas</div>";
+  for(var i=0;i<prefixes.length;i++){
+    output += createItem(prefixes[i] + word + ".com");
+  }
+
+  output += "<div class='section-title'>Suffix Ideas</div>";
+  for(var i=0;i<suffixes.length;i++){
+    output += createItem(word + suffixes[i] + ".com");
+  }
+
+  document.getElementById("output").innerHTML = output;
+}
+
+function copyText(text){
+  navigator.clipboard.writeText(text);
+
+  var toast = document.getElementById("toast");
+  toast.innerHTML = "Copied: " + text;
+  toast.style.display = "block";
+
+  setTimeout(function(){
+    toast.style.display = "none";
+  },2000);
+}
+
+document.getElementById("keyword").addEventListener("keypress", function(e){
+  if(e.key === "Enter"){
+    generate();
+  }
+});
+
+</script>
+
+</body>
+</html>

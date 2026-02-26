@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Budget Planner</title>
+</head>
+<body style="font-family:Arial; text-align:center;">
+
+<h1>Budget Calculator</h1>
+
+<input type="number" id="domain" placeholder="Domain Cost"><br><br>
+<input type="number" id="hosting" placeholder="Hosting Monthly"><br><br>
+<input type="number" id="extra" placeholder="Other Cost"><br><br>
+
+<button onclick="calc()">Calculate</button>
+
+<h2 id="result"></h2>
+
+<script>
+function calc(){
+  var d = Number(document.getElementById("domain").value) || 0;
+  var h = Number(document.getElementById("hosting").value) || 0;
+  var e = Number(document.getElementById("extra").value) || 0;
+
+  var total = d + (h * 12) + e;
+
+  document.getElementById("result").innerHTML =
+  "Total Yearly Cost: ₹ " + total;
+}
+</script>
+
+</body>
+</html>
